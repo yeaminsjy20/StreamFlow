@@ -1,0 +1,15 @@
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Build / packaging artifacts
+*.zip
+*.crx
+*.xpi
+*.pem
+node_modules/
