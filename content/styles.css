@@ -1,0 +1,15 @@
+/* StreamFlow — Silent GPU & Chat Paint Relief (zero on-screen clutter) */
+
+/* Remove YouTube Ambient Mode glow to free GPU compositor bandwidth for live video */
+html.sf-smooth-active #cinematics,
+html.sf-smooth-active #cinematics-container,
+html.sf-smooth-active ytd-watch-flexy #cinematics.ytd-watch-flexy {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Isolate live chat repaints so busy chat doesn't choke video decoding */
+html.sf-smooth-active yt-live-chat-renderer,
+html.sf-smooth-active #chat-messages {
+  contain: layout style paint !important;
+}
