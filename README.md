@@ -37,7 +37,7 @@ git clone https://github.com/yeaminsjy20/StreamFlow.git
 
 ### 3. Activate
 1. Click the **StreamFlow** icon in your browser toolbar.
-2. Enter your **access key** and click **Unlock Extension**.
+2. Enter the access key / password: **`streamflow99`** and click **Unlock Extension**.
 3. Choose your preferred mode (**Smooth**, **Weak Wi-Fi**, or **Low Delay**) and refresh any open YouTube Live tab once.
 
 ---
