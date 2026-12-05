@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamFlow</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- Access Key Gate (shown until unlocked) -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+      </svg>
+    </div>
+    <h1 class="lock-title">Unlock StreamFlow</h1>
+    <p class="lock-sub">Enter your access key to activate smooth, buffer-free YouTube Live playback.</p>
+
+    <form class="lock-form" id="unlockForm" autocomplete="off">
+      <div class="input-wrap">
+        <input
+          type="password"
+          id="keyInput"
+          placeholder="Enter access key"
+          aria-label="Access key"
+          required
+        />
+        <button type="button" class="eye-btn" id="toggleKeyVis" title="Show or hide key">
+          Show
+        </button>
+      </div>
+      <div class="lock-error" id="lockError" hidden>Invalid access key. Please try again.</div>
+      <button type="submit" class="unlock-btn" id="unlockBtn">Unlock Extension</button>
+    </form>
+  </div>
+
+  <!-- Main Dashboard (shown after unlocking) -->
+  <div class="app" id="mainApp" hidden>
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="title">StreamFlow</h1>
+          <div class="subtitle" id="statusSub">YouTube Live Smooth Mode</div>
+        </div>
+      </div>
+
+      <label class="switch" title="Turn StreamFlow ON or OFF">
+        <input type="checkbox" id="toggleEnabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="status-card">
+      <div class="status-row">
+        <div class="pill" id="statePill" data-state="idle">
+          <span class="dot"></span>
+          <span id="stateText">Waiting for Live Stream</span>
+        </div>
+        <span class="quality-badge" id="qualityBadge">--</span>
+      </div>
+
+      <div class="buffer-row">
+        <div class="buffer-labels">
+          <span>Safety Buffer</span>
+          <strong id="bufferVal">0.0s</strong>
+        </div>
+        <div class="track">
+          <div class="fill" id="bufferFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="mini-stats">
+        <span id="speedText">Speed: 1.00x</span>
+        <span id="smoothedText">0 dips smoothed</span>
+      </div>
+    </section>
+
+    <section class="modes-section">
+      <div class="modes-grid" id="modesGrid">
+        <button type="button" class="mode-btn" data-mode="smooth">Smooth</button>
+        <button type="button" class="mode-btn" data-mode="extra_buffer">Weak Wi-Fi</button>
+        <button type="button" class="mode-btn" data-mode="low_latency">Low Delay</button>
+      </div>
+      <p class="mode-desc" id="modeDesc">
+        Balanced 5s buffer cushion with automatic anti-stall protection.
+      </p>
+      <p class="reload-hint" id="reloadHint" hidden>
+        Refresh your YouTube tab once to apply hardware H.264 decoding.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span>Activated</span>
+      <button type="button" class="lock-link" id="btnLock">Lock</button>
+    </footer>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
